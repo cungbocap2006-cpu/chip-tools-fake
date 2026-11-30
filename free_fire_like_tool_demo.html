@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Fire Like Tool - Demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090909;color:#fff;font-family:Arial,sans-serif}
+.wrap{max-width:430px;margin:auto;padding:18px}
+.card{background:#171717;border:1px solid #333;border-radius:18px;padding:18px;box-shadow:0 8px 30px #0008}
+h1{font-size:23px;margin:0 0 6px}.sub{color:#aaa;font-size:13px;margin-bottom:20px}
+label{display:block;color:#ccc;font-size:13px;margin:12px 0 7px}
+input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #444;background:#0e0e0e;color:#fff;font-size:16px;outline:none}
+button{width:100%;margin-top:16px;padding:14px;border:0;border-radius:12px;background:#ffd21c;color:#111;font-size:16px;font-weight:700}
+button:disabled{opacity:.6}
+.result{display:none;margin-top:18px;padding:15px;border-radius:12px;background:#102817;border:1px solid #2c9b4b}
+.ok{color:#53e477;font-weight:700}.row{display:flex;justify-content:space-between;margin-top:8px;color:#ccc}
+.history{margin-top:18px}.history h2{font-size:16px}.item{padding:11px 0;border-bottom:1px solid #292929;color:#bbb;font-size:13px}
+.note{margin-top:15px;color:#777;font-size:11px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>🎮 Free Fire Like Tool</h1>
+    <div class="sub">Giao diện demo — chưa kết nối hệ thống tăng like thật</div>
+
+    <label>UID Free Fire</label>
+    <input id="uid" inputmode="numeric" placeholder="Nhập UID, ví dụ 8556719806">
+
+    <label>Số like hiển thị</label>
+    <select id="likes">
+      <option value="100">+100 like</option>
+      <option value="200">+200 like</option>
+      <option value="220">+220 like</option>
+    </select>
+
+    <button id="btn" onclick="run()">BUFF LIKE</button>
+
+    <div class="result" id="result">
+      <div class="ok">✓ BUFF LIKES THÀNH CÔNG</div>
+      <div class="row"><span>UID</span><b id="rUid"></b></div>
+      <div class="row"><span>Likes trước</span><b id="before"></b></div>
+      <div class="row"><span>Likes sau</span><b id="after"></b></div>
+    </div>
+
+    <div class="history">
+      <h2>Lịch sử</h2>
+      <div id="historyList"><div class="item">Chưa có giao dịch.</div></div>
+    </div>
+
+    <div class="note">
+      Đây chỉ là bản giao diện mô phỏng. Nó không đăng nhập tài khoản,
+      không lấy mật khẩu và không tự tăng like thật.
+    </div>
+  </div>
+</div>
+
+<script>
+function run(){
+  const uid=document.getElementById('uid').value.trim();
+  const add=Number(document.getElementById('likes').value);
+  if(!/^[0-9]{6,15}$/.test(uid)){alert('UID không hợp lệ');return}
+  const btn=document.getElementById('btn');
+  btn.disabled=true; btn.textContent='Đang xử lý...';
+
+  setTimeout(()=>{
+    const before=Math.floor(Math.random()*900)+100;
+    document.getElementById('rUid').textContent=uid;
+    document.getElementById('before').textContent=before;
+    document.getElementById('after').textContent=before+add;
+    document.getElementById('result').style.display='block';
+
+    const item=document.createElement('div');
+    item.className='item';
+    item.innerHTML=`UID ${uid} — +${add} like — <span style="color:#53e477">Thành công</span>`;
+    const list=document.getElementById('historyList');
+    if(list.textContent.includes('Chưa có giao dịch.')) list.innerHTML='';
+    list.prepend(item);
+
+    btn.disabled=false; btn.textContent='BUFF LIKE';
+  },900);
+}
+</script>
+</body>
+</html>
