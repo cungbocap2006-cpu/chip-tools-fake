@@ -21,7 +21,7 @@ footer{text-align:center;padding:30px;font-size:28px}
 </style>
 </head>
 <body>
-<header><div class="duck">🐥 🐥 🐥</div><h1>VỊT TOOLS</h1><div class="sub">10 công cụ trong một web 🐥</div></header>
+<header><div class="duck">🐥 🐥 🐥</div><h1>Chíp tools Fake</h1><div class="sub">10 công cụ trong một web 🐥</div></header>
 <div class="wrap">
 <div id="home" class="grid">
 <div class="card" onclick="openTool(1)"><div class="icon">💰</div><b>Tính tiền công</b></div>
@@ -54,7 +54,7 @@ if(n==6)x=`<h2>🔗 Tạo QR 🐥</h2><input id="url" placeholder="Dán link Fac
 if(n==7)x=`<h2>🖼️ Nén ảnh 🐥</h2><input id="img" type="file" accept="image/*"><button onclick="compress()">Nén ảnh</button><div id="r" class="result"></div>`;
 if(n==8)x=`<h2>🎵 Tốc độ audio 🐥</h2><input id="audio" type="file" accept="audio/*"><select id="speed"><option>0.5</option><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select><button onclick="playAudio()">Phát</button><div id="r" class="result"></div>`;
 if(n==9)x=`<h2>🌈 Màu HEX/RGB 🐥</h2><input id="color" type="color" value="#FFD83D"><button onclick="colorInfo()">Xem màu</button><div id="r" class="result"></div>`;
-if(n==10)x=`<h2>🐥 Vịt Random</h2><p>Bấm nút xem hôm nay vịt bảo mày làm gì.</p><button onclick="duck()">RÚT QUẺ 🐥</button><div id="r" class="result"></div>`;
+if(n==10)x=`<h2> Random</h2><p>Bấm nút xem hôm nay vịt bảo mày làm gì.</p><button onclick="duck()">RÚT QUẺ 🐥</button><div id="r" class="result"></div>`;
 c.innerHTML=x}
 function r(t){document.getElementById('r').textContent=t}
 function calcPay(){let w=+document.getElementById('w').value,h=+document.getElementById('h').value;r(`Mỗi giờ: ${Math.round(w/h).toLocaleString()}đ\nMỗi phút: ${Math.round(w/h/60).toLocaleString()}đ`)}
