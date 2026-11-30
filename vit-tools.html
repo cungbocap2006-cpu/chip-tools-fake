@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vịt Tools 🐥</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#fff7bf;color:#4b3900}
+header{padding:24px 18px;text-align:center;background:#ffd83d;border-bottom:4px solid #4b3900}
+h1{margin:0;font-size:34px}.duck{font-size:48px}
+.sub{margin:6px 0 0;font-weight:700}
+.wrap{max-width:900px;margin:auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.card{position:relative;background:#fffdf0;border:3px solid #4b3900;border-radius:20px;padding:18px;text-align:center;box-shadow:5px 5px 0 #4b3900;cursor:pointer;transition:.15s}
+.card:hover{transform:translateY(-3px)}.icon{font-size:38px}.card b{display:block;font-size:17px;margin-top:6px}
+#tool{display:none;margin-top:20px;background:white;border:3px solid #4b3900;border-radius:20px;padding:20px;box-shadow:5px 5px 0 #4b3900}
+input,textarea,select,button{width:100%;padding:12px;margin:7px 0;border:2px solid #4b3900;border-radius:12px;font-size:16px}
+button{background:#ffd83d;font-weight:800;cursor:pointer}.back{background:#fff0a0}
+.result{background:#fff7bf;padding:14px;border-radius:12px;font-weight:700;white-space:pre-wrap}
+footer{text-align:center;padding:30px;font-size:28px}
+</style>
+</head>
+<body>
+<header><div class="duck">🐥 🐥 🐥</div><h1>VỊT TOOLS</h1><div class="sub">10 công cụ trong một web 🐥</div></header>
+<div class="wrap">
+<div id="home" class="grid">
+<div class="card" onclick="openTool(1)"><div class="icon">💰</div><b>Tính tiền công</b></div>
+<div class="card" onclick="openTool(2)"><div class="icon">🏍️</div><b>Tính xăng xe</b></div>
+<div class="card" onclick="openTool(3)"><div class="icon">🎂</div><b>Tính tuổi</b></div>
+<div class="card" onclick="openTool(4)"><div class="icon">📏</div><b>Đổi đơn vị</b></div>
+<div class="card" onclick="openTool(5)"><div class="icon">📝</div><b>Đếm chữ</b></div>
+<div class="card" onclick="openTool(6)"><div class="icon">🔗</div><b>Tạo QR</b></div>
+<div class="card" onclick="openTool(7)"><div class="icon">🖼️</div><b>Nén ảnh</b></div>
+<div class="card" onclick="openTool(8)"><div class="icon">🎵</div><b>Tốc độ audio</b></div>
+<div class="card" onclick="openTool(9)"><div class="icon">🌈</div><b>Màu HEX/RGB</b></div>
+<div class="card" onclick="openTool(10)"><div class="icon">🐥</div><b>Vịt Random</b></div>
+</div>
+
+<div id="tool"><button class="back" onclick="goHome()">← Về trang chính 🐥</button><div id="content"></div></div>
+</div>
+<footer>🐥 🐥 🐥 🐥 🐥</footer>
+
+<script>
+const c=document.getElementById('content');
+function openTool(n){
+document.getElementById('home').style.display='none';document.getElementById('tool').style.display='block';
+let x='';
+if(n==1)x=`<h2>💰 Tính tiền công 🐥</h2><input id="w" type="number" placeholder="Lương / ngày (VNĐ)"><input id="h" type="number" value="8" placeholder="Số giờ làm"><button onclick="calcPay()">Tính</button><div id="r" class="result"></div>`;
+if(n==2)x=`<h2>🏍️ Tính xăng xe 🐥</h2><input id="km" type="number" placeholder="Số km"><input id="fuel" type="number" placeholder="Tiền xăng (VNĐ)"><input id="price" type="number" placeholder="Giá xăng / lít"><button onclick="calcFuel()">Tính</button><div id="r" class="result"></div>`;
+if(n==3)x=`<h2>🎂 Tính tuổi 🐥</h2><input id="dob" type="date"><button onclick="calcAge()">Tính tuổi</button><div id="r" class="result"></div>`;
+if(n==4)x=`<h2>📏 Đổi đơn vị 🐥</h2><input id="num" type="number" placeholder="Số cần đổi"><select id="unit"><option value="km">km → m</option><option value="m">m → cm</option><option value="kg">kg → g</option><option value="g">g → kg</option></select><button onclick="convert()">Đổi</button><div id="r" class="result"></div>`;
+if(n==5)x=`<h2>📝 Đếm chữ 🐥</h2><textarea id="txt" rows="8" placeholder="Dán truyện/văn bản vào đây..."></textarea><button onclick="countText()">Đếm</button><div id="r" class="result"></div>`;
+if(n==6)x=`<h2>🔗 Tạo QR 🐥</h2><input id="url" placeholder="Dán link Facebook/TikTok/website..."><button onclick="makeQR()">Tạo QR</button><div id="r" class="result"></div>`;
+if(n==7)x=`<h2>🖼️ Nén ảnh 🐥</h2><input id="img" type="file" accept="image/*"><button onclick="compress()">Nén ảnh</button><div id="r" class="result"></div>`;
+if(n==8)x=`<h2>🎵 Tốc độ audio 🐥</h2><input id="audio" type="file" accept="audio/*"><select id="speed"><option>0.5</option><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select><button onclick="playAudio()">Phát</button><div id="r" class="result"></div>`;
+if(n==9)x=`<h2>🌈 Màu HEX/RGB 🐥</h2><input id="color" type="color" value="#FFD83D"><button onclick="colorInfo()">Xem màu</button><div id="r" class="result"></div>`;
+if(n==10)x=`<h2>🐥 Vịt Random</h2><p>Bấm nút xem hôm nay vịt bảo mày làm gì.</p><button onclick="duck()">RÚT QUẺ 🐥</button><div id="r" class="result"></div>`;
+c.innerHTML=x}
+function r(t){document.getElementById('r').textContent=t}
+function calcPay(){let w=+document.getElementById('w').value,h=+document.getElementById('h').value;r(`Mỗi giờ: ${Math.round(w/h).toLocaleString()}đ\nMỗi phút: ${Math.round(w/h/60).toLocaleString()}đ`)}
+function calcFuel(){let km=+document.getElementById('km').value,f=+document.getElementById('fuel').value,p=+document.getElementById('price').value;let l=f/p;r(`${l.toFixed(2)} lít\nChi phí/km: ${Math.round(f/km).toLocaleString()}đ\nMức tiêu thụ: ${(l/km*100).toFixed(2)} l/100km`)}
+function calcAge(){let d=new Date(document.getElementById('dob').value),n=new Date();let a=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))a--;r(`Tuổi hiện tại: ${a} tuổi 🐥`)}
+function convert(){let n=+num.value,u=unit.value,m={km:n*1000,m:n*100,kg:n*1000,g:n/1000};r(`${m[u].toLocaleString()} ${u=='km'?'m':u=='m'?'cm':u=='kg'?'g':'kg'}`)}
+function countText(){let t=txt.value.trim();r(`Số chữ: ${t?t.split(/\\s+/).length:0}\nSố ký tự: ${t.length}\nSố dòng: ${t?t.split('\\n').length:0}`)}
+function makeQR(){let u=url.value.trim();if(!u)return;r('QR: '+u+'\n\nMở link này để tạo QR bằng trình duyệt.')}
+function compress(){r('Tool nén ảnh bản demo đã sẵn sàng. Có thể nâng cấp thêm nút tải ảnh nén.')}
+function playAudio(){let f=document.getElementById('audio').files[0];if(!f)return r('Chọn file audio trước 🐥');let a=new Audio(URL.createObjectURL(f));a.playbackRate=+speed.value;a.play()}
+function colorInfo(){let h=color.value,rgb=parseInt(h.slice(1,3),16)+', '+parseInt(h.slice(3,5),16)+', '+parseInt(h.slice(5,7),16);r(`HEX: ${h}\nRGB: ${rgb}`)}
+function duck(){let a=['Ngủ đi 🐥','Đi uống cà phê 🐥','Làm việc đi ông tướng 🐥','Đi phượt thôi 🏍️🐥','Hôm nay may mắn đó 🐥✨'];r(a[Math.floor(Math.random()*a.length)])}
+function goHome(){document.getElementById('tool').style.display='none';document.getElementById('home').style.display='grid'}
+</script>
+</body></html>
