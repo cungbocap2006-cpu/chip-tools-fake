@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chíp Tools Fake - Thợ Hàn Tools</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#fff2a8,#ffd43d);font-family:Arial,sans-serif;color:#241b20}
+.wrap{max-width:1050px;margin:auto;padding:14px}
+header{position:relative;background:#ffca28;border:4px solid #241b20;border-radius:28px;padding:18px;text-align:center;box-shadow:0 7px #241b20;overflow:hidden}
+.logo{font-size:clamp(32px,7vw,68px);font-weight:1000;color:#fff;text-shadow:4px 4px #241b20}.tag{display:inline-block;background:#ffe8b6;border:3px solid #241b20;border-radius:18px;padding:7px 20px;font-size:22px;font-weight:1000}.duck{font-size:38px}
+.menu{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}@media(max-width:700px){.menu{grid-template-columns:repeat(2,1fr)}}
+.menu button{border:3px solid #241b20;border-radius:18px;background:#fff8e8;padding:13px 8px;font-weight:1000;font-size:16px;box-shadow:0 4px #241b20;cursor:pointer}.menu button:hover,.menu button.on{background:#ff8fc1}
+.ico{font-size:30px;display:block}.screen{display:none;background:#fff8e8;border:4px solid #241b20;border-radius:24px;padding:16px;box-shadow:0 7px #241b20}.screen.active{display:block}
+.back{border:2px solid #241b20;border-radius:10px;background:#ffd43d;padding:8px 12px;font-weight:900;cursor:pointer}.title{margin:10px 0 15px;background:#ff8fc1;border:3px solid #241b20;border-radius:16px;padding:12px;font-size:25px;font-weight:1000}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}@media(max-width:700px){.two{grid-template-columns:1fr}}
+label{display:block;font-weight:900;margin:10px 0 5px}input,select{width:100%;padding:12px;border:3px solid #241b20;border-radius:12px;font-size:16px;background:#fff}
+.go{width:100%;margin-top:14px;padding:13px;border:3px solid #241b20;border-radius:16px;background:#ff559f;font-size:17px;font-weight:1000;box-shadow:0 4px #241b20}.result{margin-top:14px;background:#fff0a8;border:3px solid #241b20;border-radius:15px;padding:14px;line-height:1.75}.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{background:#ff9fc9;border:2px solid #241b20;border-radius:10px;padding:6px 9px;font-weight:900}
+.diagram{margin-top:12px;border:3px solid #241b20;border-radius:14px;padding:12px;background:white;text-align:center;font-weight:900}.barline{height:12px;background:#777;border:2px solid #241b20;position:relative;margin:22px 5px}.mark{position:absolute;top:-9px;width:4px;height:30px;background:#ff4d9d}
+footer{text-align:center;padding:20px;font-weight:900}.small{font-size:12px;color:#6f5c64}
+</style>
+</head>
+<body><div class="wrap">
+<header><div class="duck">🐥 🔧 🐥</div><div class="logo">Chíp Tools Fake</div><div class="tag">🔧 Thợ Hàn Tools 🔧</div><p>Làm nhanh hơn • Đo chuẩn hơn • Hàn đẹp hơn!</p></header>
+
+<div id="menu" class="menu">
+<button onclick="openT('fence',this)"><span class="ico">🚧</span>Chia hàng rào</button>
+<button onclick="openT('cut',this)"><span class="ico">✂️</span>Cắt sắt</button>
+<button onclick="openT('slope',this)"><span class="ico">📐</span>Độ dốc</button>
+<button onclick="openT('tri',this)"><span class="ico">📏</span>Tính tam giác</button>
+<button onclick="openT('frame',this)"><span class="ico">🪟</span>Tính khung</button>
+<button onclick="openT('mark',this)"><span class="ico">📍</span>Chia điểm đánh dấu</button>
+<button onclick="openT('unit',this)"><span class="ico">🔄</span>Đổi đơn vị</button>
+<button onclick="openT('mat',this)"><span class="ico">🧮</span>Tính vật tư</button>
+</div>
+
+<section id="fence" class="screen"><button class="back" onclick="home()">← Menu</button><div class="title">🚧 Chia Hàng Rào ⭐</div><div class="two"><div>
+<label>Chiều dài tổng (cm)</label><input id="fl" type="number" value="300">
+<label>Số thanh đứng</label><input id="fn" type="number" value="5">
+<label>Bề rộng thanh (cm)</label><input id="fw" type="number" value="5">
+<label>Mép trái + phải (cm)</label><input id="fm" type="number" value="5">
+<button class="go" onclick="fence()">🧮 TÍNH NGAY</button></div><div id="fr" class="result">Nhập số liệu rồi bấm tính.</div></div></section>
+
+<section id="cut" class="screen"><button class="back" onclick="home()">← Menu</button><div class="title">✂️ Cắt Sắt</div>
+<label>1 cây dài (m)</label><input id="cb" type="number" value="6"><label>Số đoạn</label><input id="cq" type="number" value="12"><label>Mỗi đoạn (cm)</label><input id="cp" type="number" value="85"><button class="go" onclick="cut()">TÍNH</button><div id="cr" class="result"></div></section>
+
+<section id="slope" class="screen"><button class="back" onclick="home()">← Menu</button><div class="title">📐 Độ Dốc</div><label>Chiều ngang (cm)</label><input id="sx" type="number" value="300"><label>Chiều cao (cm)</label><input id="sy" type="number" value="50"><button class="go" onclick="slope()">TÍNH</button><div id="sr" class="result"></div></section>
+
+<section id="tri" class="screen"><button class="back" onclick="home()">← Menu</button><div class="title">📏 Tam Giác Vuông</div><label>Cạnh ngang (cm)</label><input id="tx" type="number" value="300"><label>Cạnh cao (cm)</label><input id="ty" type="number" value="50"><button class="go" onclick="tri()">TÍNH CẠNH CHÉO</button><div id="tr" class="result"></div></section>
+
+<section id="frame" class="screen"><button class="back" onclick="home()">← Menu</button><div class="title">🪟 Tính Khung</div><label>Rộng (cm)</label><input id="fwid" type="number" value="100"><label>Cao (cm)</label><input id="fhei" type="number" value="200"><label>Số khung</label><input id="fqty" type="number" value="1"><button class="go" onclick="frame()">TÍNH</button><div id="frr" class="result"></div></section>
+
+<section id="mark" class="screen"><button class="back" onclick="home()">← Menu</button><div class="title">📍 Chia Điểm Đánh Dấu</div><label>Chiều dài thanh (cm)</label><input id="ml" type="number" value="220"><label>Số khoảng</label><input id="mn" type="number" value="6"><label>Mép mỗi đầu (cm)</label><input id="mm" type="number" value="5"><button class="go" onclick="mark()">TẠO VỊ TRÍ ĐÁNH DẤU</button><div id="mr" class="result"></div></section>
+
+<section id="unit" class="screen"><button class="back" onclick="home()">← Menu</button><div class="title">🔄 Đổi Đơn Vị</div><label>Giá trị</label><input id="uv" type="number" value="25.4"><label>Đơn vị</label><select id="uf"><option>mm</option><option>cm</option><option>m</option><option>inch</option></select><button class="go" onclick="unit()">ĐỔI</button><div id="ur" class="result"></div></section>
+
+<section id="mat" class="screen"><button class="back" onclick="home()">← Menu</button><div class="title">🧮 Tính Vật Tư</div><label>Chiều dài 1 cây (m)</label><input id="mb" type="number" value="6"><label>Tổng mét cần (m)</label><input id="mt" type="number" value="28"><label>Hao hụt dự kiến (%)</label><input id="mw" type="number" value="5"><button class="go" onclick="mat()">TÍNH SỐ CÂY</button><div id="matr" class="result"></div></section>
+
+<footer><div class="duckline">🐥 🐥 🐥 🐥 🐥</div>Chíp Tools Fake • Thợ hàn dùng là mê 🔧<br><span class="small">Bản 1.0 • Tính toán tham khảo, luôn kiểm tra lại số đo thực tế.</span></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id),v=id=>parseFloat($(id).value)||0;
+function openT(id,b){$('menu').style.display='none';document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));$(id).classList.add('active')}
+function home(){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));$('menu').style.display='grid'}
+function fence(){let L=v('fl'),N=Math.floor(v('fn')),w=v('fw'),m=v('fm');let use=L-2*m,g=(use-N*w)/(N-1);if(g<0){$('fr').innerHTML='⚠️ Kích thước không đủ.';return}let p=m,arr=[];for(let i=0;i<N;i++){arr.push(p);p+=w+g}$('fr').innerHTML=`<b>🏆 Kết quả</b><br>Số thanh: <b>${N}</b><br>Khoảng hở: <b>${g.toFixed(1)} cm</b><br>Mép mỗi bên: <b>${m} cm</b><hr>📍 Vị trí bắt đầu thanh:<div class="chips">${arr.map(x=>`<span class="chip">${x.toFixed(1)} cm</span>`).join('')}</div><div class="diagram">${L} cm<div class="barline"></div>Chia đều theo vị trí trên</div>`}
+function cut(){let b=v('cb'),q=v('cq'),p=v('cp'),t=q*p/100,n=Math.ceil(t/b);$('cr').innerHTML=`Tổng cần: <b>${t.toFixed(2)} m</b><br>Cần tối thiểu: <b>${n} cây × ${b} m</b><br>Dư theo tổng: <b>${(n*b-t).toFixed(2)} m</b><br><span class="small">Chưa tối ưu sơ đồ cắt nhiều kích thước.</span>`}
+function slope(){let x=v('sx'),y=v('sy'),a=Math.atan(y/x)*180/Math.PI;$('sr').innerHTML=`Độ dốc: <b>${(y/x*100).toFixed(2)}%</b><br>Góc: <b>${a.toFixed(2)}°</b><br>Thanh chéo: <b>${Math.hypot(x,y).toFixed(2)} cm</b>`}
+function tri(){let x=v('tx'),y=v('ty');$('tr').innerHTML=`Cạnh chéo: <b>${Math.hypot(x,y).toFixed(2)} cm</b><br>Góc: <b>${(Math.atan(y/x)*180/Math.PI).toFixed(2)}°</b>`}
+function frame(){let one=2*(v('fwid')+v('fhei')),t=one*v('fqty');$('frr').innerHTML=`1 khung: <b>${(one/100).toFixed(2)} m</b><br>Tổng: <b>${(t/100).toFixed(2)} m</b><br>Khoảng <b>${Math.ceil(t/600)} cây 6m</b> (chưa tính hao hụt).`}
+function mark(){let L=v('ml'),n=Math.floor(v('mn')),m=v('mm'),gap=(L-2*m)/n,arr=[];for(let i=0;i<=n;i++)arr.push(m+i*gap);$('mr').innerHTML=`Khoảng chia: <b>${gap.toFixed(1)} cm</b><br>Vị trí đánh dấu từ đầu:<div class="chips">${arr.map(x=>`<span class="chip">${x.toFixed(1)} cm</span>`).join('')}</div>`}
+function unit(){let x=v('uv'),u=$('uf').value,mm=u==='mm'?x:u==='cm'?x*10:u==='m'?x*1000:x*25.4;$('ur').innerHTML=`<b>${mm} mm</b><br>${mm/10} cm<br>${mm/1000} m<br>${mm/25.4} inch`}
+function mat(){let b=v('mb'),t=v('mt')*(1+v('mw')/100),n=Math.ceil(t/b);$('matr').innerHTML=`Sau hao hụt: <b>${t.toFixed(2)} m</b><br>Cần mua: <b>${n} cây × ${b} m</b>`}
+</script></body></html>
